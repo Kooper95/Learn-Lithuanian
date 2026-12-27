@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn Lithuanian by Ear</title>
+  <script>
+    // Personal links: <site>/dana opens the app as the learner "dana".
+    // The site's folder: on GitHub Pages it is the repository's name (/<repo>/); anywhere else
+    // (Netlify, your own domain) the site is at the root (/).
+    var base = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
+    (function () {
+      // The site's own folders are never learner names, even while they are still being published.
+      var reserved = ['icons'];
+      var p = location.pathname;
+      if (p.indexOf(base) === 0) {
+        var name = p.slice(base.length).split('/')[0];
+        if (/^[A-Za-z0-9-]{1,30}$/.test(name) && reserved.indexOf(name.toLowerCase()) < 0) {
+          location.replace(base + '?u=' + encodeURIComponent(name.toLowerCase()) + location.hash); // keeps #ear etc.
+        }
+      }
+    })();
+  </script>
+</head>
+<body style="font-family: system-ui, sans-serif; padding: 24px">
+  <p>Page not found. <a id="home" href="/">Open Learn Lithuanian</a></p>
+  <script>document.getElementById('home').href = base;</script>
+</body>
+</html>

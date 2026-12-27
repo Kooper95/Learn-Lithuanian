@@ -12,6 +12,7 @@ You only listen and speak. There is nothing to read and nothing to write.
 
 ## Contents
 
+- [The website](#the-website)
 - [Where to start](#where-to-start)
 - [How to study](#how-to-study)
 - [The textbook](#the-textbook)
@@ -20,6 +21,39 @@ You only listen and speak. There is nothing to read and nothing to write.
 - [Questions](#questions)
 - [Disclaimer](#disclaimer)
 - [Licence](#licence)
+
+---
+
+## The website
+
+The lessons can be played on a website made for this course: **https://kooper95.github.io/Learn-Lithuanian/**
+It plays the same MP3 files, and keeps to the rules in [How to study](#how-to-study):
+
+- **Today** tells you which lesson to do: one new lesson a day; the same lesson again if you got less than about 80 %
+  right (it asks at the end of each lesson); and your last lesson again after a few days off.
+- **The player** remembers where you stopped, has ↺ 10 s and ↻ 10 s buttons for when a pause is too short, a speed
+  control, and works from a phone's lock screen.
+- **Lessons** lists all 238 in order, by chapter, with the practice lessons marked; **Progress** shows your streak,
+  hours listened and each chapter.
+- **Offline**: save the next lessons to your phone and listen without a connection.
+- For women learners, it shows the feminine forms (see [A note for women learning](#a-note-for-women-learning)).
+- **Your progress** is saved on your device, with a backup file to move it to another one (More › Sync).
+- **Sync between devices** (off until it is set up): each learner gets a personal link, and every device that opens it
+  shares the same progress, live. To switch it on, deploy the small Cloudflare Worker in `worker/` (`npm install`, then
+  `npx wrangler deploy`; the free plan is enough) and put its address in `SYNC_URL` in `docs/app.js`.
+
+- **Letters** (optional): the 32 letters of the Lithuanian alphabet and the vowel pairs, each with its sound for an
+  English speaker and two words to hear, quick practice cards, and **Read**: phrases from the lessons to read aloud.
+- **Songs** (optional): a greetings chant, the folk song *Du gaideliai* and the national anthem, taught line by line:
+  hear a line, say it back in the pause, hear it again.
+
+The lessons themselves still have no transcripts. The Letters and Songs content is in `docs/extras-data.js`; its
+recordings (Microsoft's Leonas and Ona voices) are made by `python tools/make_extras_audio.py`.
+
+**How it's published:** GitHub Pages, from branch `main`. The app itself is in `docs/`; it streams the audio straight from
+this repository's MP3 files (raw.githubusercontent.com), which works however Pages is set. To switch it on: Settings › Pages › Deploy from a branch › `main`, folder `/docs`.
+Pages can publish either the root folder or `/docs`: with the root, the `index.html` and `404.html` at the top send visitors and personal links on to
+`docs/`, so both work. After adding or changing lessons, run `python tools/make_lessons.py`.
 
 ---
 
@@ -209,4 +243,6 @@ This course is an independent, non-commercial project.
 
 ## Licence
 
-See [`LICENSE`](LICENSE).
+The course (the lessons and this README): MIT, see [`LICENSE`](LICENSE).
+The website in `docs/` and `worker/` adapts parts of [Learn Thai by Ear](https://github.com/newhopelaw/learn-thai)
+and is under CC BY-SA 4.0, as that project is. See [`NOTICE`](NOTICE).

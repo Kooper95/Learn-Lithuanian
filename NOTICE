@@ -1,0 +1,15 @@
+Learn Lithuanian by Ear: licences
+
+The course (the Lesson_*.mp3 files and README.md) is Copyright (c) 2026 Kooper and is
+licensed under the MIT License: see LICENSE.
+
+The website that plays the course (docs/, worker/ and tools/) adapts parts of Learn Thai by Ear,
+Copyright (c) 2026 NewhopeLaw (https://github.com/newhopelaw/learn-thai): its sync server, its
+learner profiles and personal links, and its offline audio cache. Learn Thai by Ear is licensed
+under CC BY-SA 4.0, so the website is too:
+Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+Full license text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+The Letters and Songs tabs (docs/extras*.js, docs/extras-audio/) are part of the website. Their songs are
+traditional (Du gaideliai), in the public domain (Tautiška giesmė, by Vincas Kudirka, 1898), or written for
+this course (Labas rytas).
