@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Learn Lithuanian by Ear</title>
+  <meta name="description" content="A free audio course in spoken Lithuanian, Pimsleur style: 238 lessons, from your first words to A1. Listen and speak, one lesson a day.">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#006a44">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+  <main>
+    <!-- First run -->
+    <section id="setup" class="view" hidden>
+      <header class="brand">
+        <h1>Learn Lithuanian by Ear</h1>
+        <p class="brand-lt" lang="lt">Mokykitės lietuvių kalbos klausydami</p>
+        <p class="muted">238 audio lessons, from your first words to A1. You only listen and speak. Plus the alphabet and songs, when you want them.</p>
+      </header>
+      <div class="card">
+        <div id="existing" hidden>
+          <h2>Who's learning?</h2>
+          <div id="profileList" class="stack-buttons"></div>
+          <p class="divider-label">or add a new learner</p>
+        </div>
+        <label class="field">Your name
+          <input id="nameInput" type="text" autocomplete="given-name" maxlength="30">
+        </label>
+        <p>Have you done the first 10 Pimsleur Lithuanian lessons?</p>
+        <div class="row">
+          <button class="big" data-start="S1">No: start with S1</button>
+          <button class="big" data-start="11">Yes: start at Lesson 11</button>
+        </div>
+        <label class="check"><input id="setupWoman" type="checkbox"> I'm a woman (the model answers are a man's; I'll show you the feminine forms)</label>
+        <p class="muted small">No password needed. Your progress is saved on this device<span class="needs-sync" hidden>, and your personal link (More › Sync) brings it to your other devices</span>.</p>
+        <details id="haveLink" class="small needs-sync" hidden>
+          <summary>Already learning on another device?</summary>
+          <p>Type the name at the end of your personal link (it is under More › Sync, for example <i>ruta-k3f9</i>), or paste the whole link. Your progress comes with it.</p>
+          <div class="row">
+            <input id="linkName" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="your-link-name" aria-label="The name in your personal link">
+            <button id="openLink">Open</button>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Today: what to do now, and the player -->
+    <section id="today" class="view" hidden>
+      <p class="eyebrow"><button id="whoName" class="link who" title="Switch learner"></button> · <span id="streak">0</span>-day streak</p>
+      <div id="todayCard" class="card today"></div>
+      <div id="player" class="card player" hidden>
+        <p class="player-chapter muted small" id="pChapter"></p>
+        <h2 class="player-title" id="pTitle"></h2>
+        <p class="player-note small" id="pNote"></p>
+        <div class="scrub">
+          <input id="pSeek" type="range" min="0" max="100" step="1" value="0" aria-label="Position in the lesson">
+          <div class="times"><span id="pTime">0:00</span><span id="pLeft">-0:00</span></div>
+        </div>
+        <div class="controls">
+          <button id="pBack" class="ctl" aria-label="Back 10 seconds" title="Back 10 seconds (←)">↺<small>10</small></button>
+          <button id="pPlay" class="ctl play" aria-label="Play" title="Play or pause (Space)">▶</button>
+          <button id="pFwd" class="ctl" aria-label="Forward 10 seconds" title="Forward 10 seconds (→)">↻<small>10</small></button>
+        </div>
+        <div class="player-row">
+          <label class="speed">Speed
+            <select id="pSpeed">
+              <option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option>
+            </select>
+          </label>
+          <button id="pDone" class="link" type="button">Mark as done</button>
+        </div>
+        <p id="pStatus" class="muted small center" aria-live="polite"></p>
+      </div>
+      <div id="rating" class="card rating" hidden>
+        <h2>How did that go?</h2>
+        <p class="small">Think of the answers you gave out loud in the pauses.</p>
+        <div class="row">
+          <button id="rateGood" class="big">I got about 80% or more right</button>
+          <button id="rateRepeat" class="big">Less than that</button>
+        </div>
+        <p id="rateBook" class="muted small"></p>
+      </div>
+      <div id="womanTip" class="card tip" hidden>
+        <h2 class="card-title">Speaking as a woman</h2>
+        <p class="small">The model answers are spoken by Tomas, so words that describe the speaker are masculine. When you talk about yourself, use the feminine:</p>
+        <table class="forms">
+          <tr><th>Tomas says</th><th>You say</th></tr>
+          <tr><td lang="lt">Aš studentas.</td><td lang="lt">Aš studentė.</td></tr>
+          <tr><td lang="lt">Aš australas.</td><td lang="lt">Aš australė.</td></tr>
+          <tr><td lang="lt">Aš pavargęs.</td><td lang="lt">Aš pavargusi.</td></tr>
+          <tr><td lang="lt">Aš alkanas.</td><td lang="lt">Aš alkana.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- Lessons: every lesson by chapter -->
+    <section id="lessons" class="view" hidden>
+      <h1>Lessons</h1>
+      <p class="muted small">Do them in order, one new lesson a day. Practice lessons (marked) bring a stretch of the course together in longer conversations and teach no new words. Tap a lesson to play it.</p>
+      <div id="lessonList"></div>
+    </section>
+
+    <!-- Letters: the alphabet and phrases to read (extras.js) -->
+    <section id="letters" class="view" hidden></section>
+
+    <!-- Songs: taught line by line (extras.js) -->
+    <section id="songs" class="view" hidden></section>
+
+    <!-- Progress -->
+    <section id="progress" class="view" hidden>
+      <h1>Progress</h1>
+      <div class="stats">
+        <div><b id="stDone">0</b><span>lessons done</span></div>
+        <div><b id="stHours">0</b><span>hours listened</span></div>
+        <div><b id="stStreak">0</b><span>day streak</span></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">The last 14 days</h2>
+        <div id="activity" class="activity"></div>
+        <p class="muted small">Minutes listened each day.</p>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Chapters</h2>
+        <div id="chapterBars"></div>
+      </div>
+    </section>
+
+    <!-- More: how to use, settings, offline & sync -->
+    <section id="more" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="More">
+        <button role="tab" data-pane="guide">How to use</button>
+        <button role="tab" data-pane="offline">Offline</button>
+        <button role="tab" data-pane="sync">Sync</button>
+        <button role="tab" data-pane="about">About</button>
+      </nav>
+      <div class="pane" data-pane="guide">
+        <div class="card guide">
+          <h2 class="card-title">How to use it</h2>
+          <ol>
+            <li><b>Speak out loud, every time.</b> When you're asked to say something, say it aloud in the pause, before the answer. In your head doesn't count. If a pause is too short, press pause (or ↺ 10) and finish.</li>
+            <li><b>Don't write anything down.</b> No notes, no word lists. The course works through your ears and brings every word back at the right time.</li>
+            <li><b>One new lesson a day.</b> Your memory needs a night's sleep between new lessons. Repeat or revise as much as you like.</li>
+            <li><b>Answer, then listen.</b> Say your answer, hear the model, and if yours was different, say the model's version once more.</li>
+            <li><b>Repeat when you need to.</b> If you got much less than about 80% right, do the same lesson again the next day. The app asks at the end of each lesson and plans it for you.</li>
+            <li><b>Full attention.</b> Somewhere you can talk out loud: a walk, the kitchen, a quiet room. Not as background noise.</li>
+            <li><b>Daily.</b> A lesson every day beats several in a weekend. After a few days off, repeat your last lesson first.</li>
+          </ol>
+          <p class="small">The <b>Today</b> tab always tells you which lesson is next. If you haven't done the first 10 Pimsleur Lithuanian lessons, start with <b>S1, S2, S3</b>; then Lesson 11. The numbers start at 11 on purpose: nothing is missing.</p>
+          <button id="showWomanTip" class="link" type="button">Learning as a woman? See the feminine forms</button>
+        </div>
+        <div class="card">
+          <h2 class="card-title">The textbook (optional)</h2>
+          <p class="small">The lessons loosely follow <i lang="lt">Sėkmės!</i> (Vilnius University Press), books 1 (chapters 1 to 9) and 2 (chapters 10 to 19). Most lessons end by pointing to the dialogue or exercise in the book that matches. Read it <b>after</b> the lesson, never during. The books are sold at <a href="https://www.knygynas.vu.lt/sekmes" rel="noopener">knygynas.vu.lt/sekmes</a>. The course is independent of the book's authors and publisher.</p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Settings</h2>
+          <label class="check"><input id="setWoman" type="checkbox"> I'm a woman: show me the feminine forms</label>
+          <label class="check"><input id="setAuto" type="checkbox"> When a lesson ends, ask how it went</label>
+          <label class="field">Start from
+            <select id="setStart"><option value="S1">S1 (no Pimsleur lessons before)</option><option value="11">Lesson 11 (I did Pimsleur 1 to 10)</option></select>
+          </label>
+          <div class="row"><button id="switchLearner">Switch learner</button><button id="resetBtn">Reset progress</button></div>
+        </div>
+        <p class="center small muted"><span id="appVersion"></span></p>
+      </div>
+      <div class="pane" data-pane="offline" hidden>
+        <div class="card">
+          <h2 class="card-title">Lessons for offline</h2>
+          <p class="small">A lesson streams while you listen. To listen without a connection, save lessons to this device first: each is 16 to 28 MB.</p>
+          <div class="row"><button id="dlNext" class="primary">Save the next 3 lessons</button><button id="dlClear">Remove saved lessons</button></div>
+          <p id="dlStatus" class="muted small" aria-live="polite"></p>
+          <div id="dlList" class="dl-list"></div>
+          <p id="dlSpace" class="muted small"></p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Install the app</h2>
+          <p class="small">Add it to your home screen to open it like an app: in Chrome, the menu › Install app (or Add to Home screen); on iPhone, Share › Add to Home Screen.</p>
+        </div>
+      </div>
+      <div class="pane" data-pane="sync" hidden>
+        <div class="card">
+          <h2 class="card-title"><span class="needs-sync" hidden>Your personal link</span><span class="no-sync">Your progress</span></h2>
+          <p class="small needs-sync" hidden>Open this link on your other devices: they all share the same progress, and update each other while open. No password: the link is the key, so keep it to yourself.</p>
+          <p class="mylink needs-sync" hidden><input id="myLink" type="text" readonly aria-label="Your personal link"> <button id="copyLink">Copy</button></p>
+          <p id="syncStatus" class="muted small" aria-live="polite"></p>
+          <button id="syncNow" class="needs-sync" hidden>Sync now</button>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Backup file</h2>
+          <p class="small">Save your progress as a file, or restore it from one.</p>
+          <div class="row"><button id="backupBtn">Save a backup</button><button id="restoreBtn">Restore from a file</button></div>
+          <input id="restoreFile" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <div class="pane" data-pane="about" hidden>
+        <div class="card">
+          <h2 class="card-title">About the course</h2>
+          <p class="small">An audio course in spoken Lithuanian, in the style of the Pimsleur method: graduated recall, learning by ear, answering out loud. You play <b>Tomas</b>, an Australian student in Vilnius, and meet your neighbours Ona and Bronius, your friends Klausas, Margarita, Maiklas and Ana, and your family. The course ends just before Christmas.</p>
+          <p class="small">Every lesson has about five new words, each built up from the end. From Lesson 148 a Lithuanian narrator starts giving some instructions, and from Lesson 172 most instructions are in Lithuanian.</p>
+          <p class="small">The voices are computer-generated (Microsoft's Leonas and Ona for Lithuanian). Trust whole words; a single syllable on its own can carry an odd stress. Check your pronunciation with a native speaker now and then.</p>
+          <p class="small">An independent, non-commercial project. It is not affiliated with Pimsleur, nor with the authors or publisher of <i lang="lt">Sėkmės!</i>. The lessons: MIT licence. This website adapts <a href="https://github.com/newhopelaw/learn-thai" rel="noopener">Learn Thai by Ear</a> and is under CC BY-SA 4.0. <a href="https://github.com/Kooper95/Learn-Lithuanian" rel="noopener">The course on GitHub</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- The lesson playing, when you're on another tab -->
+  <div id="mini" class="mini" hidden>
+    <button id="miniPlay" class="ctl small-ctl" aria-label="Play">▶</button>
+    <button id="miniOpen" class="mini-title" type="button"></button>
+  </div>
+
+  <nav id="tabbar" class="tabbar" hidden>
+    <button data-tab="today"><span aria-hidden="true">▶</span>Today</button>
+    <button data-tab="lessons"><span aria-hidden="true">≡</span>Lessons</button>
+    <button data-tab="letters"><span aria-hidden="true">Ą</span>Letters</button>
+    <button data-tab="songs"><span aria-hidden="true">♪</span>Songs</button>
+    <button data-tab="progress"><span aria-hidden="true">▤</span>Progress</button>
+    <button data-tab="more"><span aria-hidden="true">⋯</span>More</button>
+  </nav>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="lessons.js?v=4"></script>
+  <script src="extras-data.js?v=4"></script>
+  <script src="extras-audio.js?v=4"></script>
+  <script src="extras.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
